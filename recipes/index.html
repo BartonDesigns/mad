@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recipes | Mad Zymurgists</title>
+<meta name="description" content="Nine homebrew recipes from the Mad Zymurgists' handwritten logs: award-winning stout, strong ale, brown ale, dark lager and Celebration Ale clones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="recipes.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="brew-gradient" aria-hidden="true"></div>
+<canvas id="brew" aria-hidden="true"></canvas>
+
+<header>
+    <div class="topbar">
+        <strong>Next meeting</strong>
+        <span><span id="topbarDate">Second Thursday of the month</span>, 6:30 pm &middot; <span id="topbarLoc">Tri-Valley</span></span>
+    </div>
+    <nav class="nav" aria-label="Primary">
+        <a href="../index.html" class="nav-logo" aria-label="Mad Zymurgists home">
+            <img src="../assets/logo-text.png" alt="Mad Zymurgists logo">
+        </a>
+        <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu(this)">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#events">Events</a></li>
+            <li><a href="./" aria-current="page">Recipes</a></li>
+            <li><a href="../index.html#resources">Resources</a></li>
+            <li><a href="../index.html#officers">Officers</a></li>
+            <li><a href="../index.html#join" class="nav-cta">Join the Club</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main">
+    <div class="page-head">
+        <h1>The recipe board</h1>
+        <p>Real recipes from real brew days, copied from the handwritten logs. Pick a beer, read the card, or let the walkthrough take you from grain to glass.</p>
+    </div>
+
+    <noscript>
+        <p class="no-js">This page needs JavaScript for the cards and walkthroughs. The original logs open without it: <a href="hufford-recipes.pdf">Bob Hufford's recipes</a>, <a href="celebration-ale-brew-log-1.pdf">Celebration Ale log, part 1</a> and <a href="celebration-ale-brew-log-2.pdf">part 2</a>.</p>
+    </noscript>
+
+    <div class="layout">
+        <nav id="board" class="board" aria-label="Recipes"></nav>
+        <article id="recipe" class="recipe"></article>
+    </div>
+
+    <section class="originals" aria-labelledby="originalsHeading">
+        <h2 id="originalsHeading">The original logs</h2>
+        <ul>
+            <li><a href="hufford-recipes.pdf">Bob Hufford's recipes</a> <span>PDF, 4 pages, 2.4 MB</span></li>
+            <li><a href="celebration-ale-brew-log-1.pdf">Celebration Ale brew log, part 1</a> <span>PDF, 4 pages, 2.2 MB</span></li>
+            <li><a href="celebration-ale-brew-log-2.pdf">Celebration Ale brew log, part 2</a> <span>PDF, 7 pages, 3.4 MB. The last page is a blank log you can print.</span></li>
+        </ul>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <img src="../assets/logo-text.png" alt="Mad Zymurgists logo">
+        <div class="footer-social">
+            <a href="https://www.facebook.com/groups/madzymurgists" aria-label="Mad Zymurgists Facebook group">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                <span>Facebook</span>
+            </a>
+            <a href="https://mad-zymurgists.slack.com/join/shared_invite/zt-47lxqkccw-gSjY7kL9cCy2aY~a7iJYzw" aria-label="Mad Zymurgists Slack workspace">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>
+                <span>Slack</span>
+            </a>
+            <a href="mailto:homebrewguy70@gmail.com" aria-label="Email the club president">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                <span>Email</span>
+            </a>
+        </div>
+    </div>
+    <div class="footer-legal">
+        <p class="footer-mission"><strong>Our mission:</strong> advancing the study and appreciation of fermentation science (zymurgy) through education, community events, and the responsible enjoyment of homebrewed beer, cider, and mead in Northern California's Tri-Valley.</p>
+        <p>Mad Zymurgists Homebrew Club &middot; Founded 2007 &middot; Tri-Valley, California &middot; Governed by our <a href="https://madzymurgists.com/wp-content/uploads/2014/06/Mad-Z-club-charter.pdf">Club Charter</a></p>
+        <p>Mad Zymurgists is preparing an application for recognition as a tax-exempt organization under Section 501(c)(3) of the Internal Revenue Code. Until exemption is granted, contributions to the club are not tax-deductible. <span class="ein-placeholder">EIN: pending</span></p>
+        <p>Copyright 2026 Mad Zymurgists. All rights reserved. Please enjoy homebrewed beverages responsibly. Club activities are open to adults 21 and over.</p>
+    </div>
+</footer>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Toggle light / dark" onclick="toggleTheme()">&#127769;</button>
+
+<script src="../assets/schedule.js"></script>
+<script src="../assets/site.js"></script>
+<script src="recipes-data.js"></script>
+<script src="scenes.js"></script>
+<script src="recipes.js"></script>
+</body>
+</html>
