@@ -96,7 +96,7 @@ const Scenes = (function () {
             bubbles(226, 374, 350, 9, '#ecca8f');
 
         // Clock: wedge shows the share of an hour, a full face for 60 minutes or more
-        const minutes = step.minutes || 0;
+        const minutes = step.minutes;
         const share = Math.min(minutes / 60, 0.9999) * Math.PI * 2;
         const x = 92 + Math.sin(share) * 40;
         const y = 150 - Math.cos(share) * 40;
@@ -104,21 +104,19 @@ const Scenes = (function () {
             ? '<path d="M92 150V110A40 40 0 ' + (share > Math.PI ? 1 : 0) + ' 1 ' + x.toFixed(1) + ' ' + y.toFixed(1) + 'Z" fill="#e9a41b"/>'
             : '';
         const clock = '<circle cx="92" cy="150" r="54" fill="#fffaf0" ' + line + '/>' + wedge +
-            (minutes ? '<path d="M92 150V116M92 150L' + (92 + Math.sin(share) * 30).toFixed(1) + ' ' + (150 - Math.cos(share) * 30).toFixed(1) + '" fill="none" ' + line + '/>'
-                : '<text x="92" y="168" class="scene-num" text-anchor="middle">?</text>') +
+            '<path d="M92 150V116M92 150L' + (92 + Math.sin(share) * 30).toFixed(1) + ' ' + (150 - Math.cos(share) * 30).toFixed(1) + '" fill="none" ' + line + '/>' +
             '<path d="M92 204V' + GROUND + '" ' + edge + '/>';
 
         // Thermometer, scaled 140 to 170°F
-        const level = step.level ? 300 - (step.level - 140) / 30 * 170 : 300;
+        const level = 300 - (step.level - 140) / 30 * 170;
         const thermo = '<path d="M492 112A18 18 0 0 1 528 112V292A34 34 0 1 1 492 292Z" fill="#fffaf0" ' + line + '/>' +
             '<circle cx="510" cy="320" r="21" fill="#c2300f"/>' +
             '<rect class="mercury" x="503" y="' + level.toFixed(0) + '" width="14" height="' + (322 - level).toFixed(0) + '" rx="7" fill="#c2300f"/>' +
             '<path d="M534 130H548M534 158H544M534 187H548M534 215H544M534 243H548M534 272H544" fill="none" ' + edge + '/>' +
-            (step.level ? '' : '<text x="510" y="210" class="scene-num" text-anchor="middle">?</text>') +
             '<path d="M510 354V' + GROUND + '" ' + edge + '/>';
 
         return frame(clock + thermo + cooler(inside, true),
-            step.temp ? 'Mash in the cooler, thermometer at ' + step.temp : 'Mash in the cooler, temperature not recorded');
+            'Mash in the cooler, thermometer at ' + step.temp);
     }
 
     // Additions are grouped by data-add so the boil slider can drop them in

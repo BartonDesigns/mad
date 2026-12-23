@@ -61,7 +61,6 @@
             ingredientGroup('yeast', 'Yeast', r.yeast.map(function (x) { return { name: x[0], when: x[1] }; })) +
             ingredientGroup('extras', 'Extras', r.extras.map(function (x) { return { name: x[0], amount: x[1] }; })) +
             '</div><div class="method"><h3>Instructions</h3><p>' + esc(r.method) + '</p>' +
-            '<h3>Reading notes</h3><ul class="notes">' + r.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
             '<div class="actions"><a class="btn btn-primary" href="#' + r.id + '/walkthrough">Start the walkthrough</a>' +
             '<button type="button" class="btn btn-ghost" id="printCard">Print this card</button></div></div></div>';
     }
@@ -69,11 +68,10 @@
     // ---------- Original scan ----------
     function scanView(r) {
         const pdf = r.pdf + '#page=' + r.pdfPage;
-        return '<div class="scan-head"><p>This is the page the recipe card was transcribed from. If the two disagree, trust the handwriting and let Ron know.</p>' +
-            '<a class="btn btn-primary" href="' + pdf + '" target="_blank" rel="noopener">Open the PDF</a></div>' +
+        return '<div class="scan-head"><a class="btn btn-primary" href="' + pdf + '" target="_blank" rel="noopener">Open the PDF</a></div>' +
             '<div class="scan-pages">' + r.scans.map(function (s, i) {
                 return '<img src="scans/' + s + '.webp" width="1105" height="1430" loading="lazy" alt="Scanned log for ' + esc(r.name) +
-                    (r.scans.length > 1 ? ', sheet ' + (i + 1) + ' of ' + r.scans.length : '') + '. The recipe card has the same information as text.">';
+                    (r.scans.length > 1 ? ', sheet ' + (i + 1) + ' of ' + r.scans.length : '') + '">';
             }).join('') + '</div>';
     }
 
@@ -126,7 +124,6 @@
                 (step.scene === 'boil' ? boilControls(additions) : '') + '</div>' +
                 '<div class="walk-text"><p class="walk-count">Step ' + (index + 1) + ' of ' + steps.length + '</p><h3 tabindex="-1">' + esc(step.title) + '</h3><p>' + esc(step.text) + '</p>' +
                 readout(step, additions) +
-                (step.guide ? '<p class="walk-guide">' + esc(MASH_GUIDE) + '</p>' : '') +
                 '<div class="walk-why"><strong>Why it matters</strong><p>' + esc(step.why || SCENE_WHY[step.scene]) + '</p></div></div>';
             if (step.scene === 'boil') wireBoil(additions);
         }
@@ -146,7 +143,7 @@
                     return '<li><i style="background:' + m[3] + '"></i><span>' + esc(m[0]) + '</span><b>' + esc(m[2]) + '</b><small>' + Math.max(1, Math.round(m[1] / total * 100)) + '%</small></li>';
                 }).join('') + '</ul>';
             }
-            if (step.scene === 'mash') return facts([['Temperature', step.temp || 'Not recorded'], ['Time', step.minutes ? step.minutes + ' min' : 'Not recorded']]);
+            if (step.scene === 'mash') return facts([[step.suggested ? 'Suggested temperature' : 'Temperature', step.temp], ['Time', step.minutes + ' min']]);
             if (step.scene === 'boil') return additionList(additions);
             if (step.scene === 'ferment') return facts([['Temperature', step.temp], ['Time', step.days]]) + gravity(step.readings);
             if (step.scene === 'dry') {
@@ -176,7 +173,7 @@
             }).join('') + '</ul>';
         }
 
-        // No slider when the sheet gives no hop times
+        // No slider for recipes without timed hop additions
         function boilControls(additions) {
             if (!additions.some(function (x) { return typeof x[3] === 'number' && x[3] > 0; })) return '';
             const total = r.boilMinutes || 60;

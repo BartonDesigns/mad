@@ -468,9 +468,6 @@ h1 { font-weight: 900; font-size: clamp(2.3rem, 6vw, 4.2rem); }
 .ing-amount { font-weight: 600; text-align: right; max-width: 45%; flex-shrink: 0; }
 
 .method p { margin-top: 12px; font-size: 1.08rem; line-height: 1.75; }
-.method .notes { margin-top: 10px; padding-left: 18px; color: var(--tan); font-size: 0.95rem; line-height: 1.55; }
-.method h3 + .notes li + li { margin-top: 6px; }
-.method p + h3 { margin-top: 30px; font-size: 1.05rem; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .btn { padding: 12px 24px; border: 0; background: none; line-height: 1.4; justify-content: center; }
@@ -479,8 +476,7 @@ h1 { font-weight: 900; font-size: clamp(2.3rem, 6vw, 4.2rem); }
 .btn:disabled { opacity: 0.4; cursor: default; }
 
 /* ---------- Scan view ---------- */
-.scan-head { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; }
-.scan-head p { max-width: 52ch; color: var(--tan); }
+.scan-head { display: flex; }
 .scan-pages { display: grid; gap: 20px; margin-top: 24px; }
 .scan-pages img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); }
 
@@ -511,7 +507,6 @@ h1 { font-weight: 900; font-size: clamp(2.3rem, 6vw, 4.2rem); }
 .walk-scene svg { display: block; width: 100%; height: auto; }
 .walk-count { color: var(--tan-dim); font-size: 0.92rem; }
 .walk-text h3, .check h3 { margin: 4px 0 10px; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2rem); }
-.walk-guide { margin-top: 14px; color: var(--tan); }
 .walk-why { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--tan); }
 .walk-why strong { color: var(--ink); font-weight: 600; }
 
